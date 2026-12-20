@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import QApplication
 from core.settings_manager import Settings
 from utils.output_rich import Rich
 from gui.loading_window import MyLoadingWindow
+from gui.main_window import MainWindow
 
 
 def start_with_loading_window() -> None:
@@ -22,6 +23,7 @@ def start_with_loading_window() -> None:
     LoadingWindow.show()
     Rich.print_spacer()
 
+    _main_win = None
 
     def on_loading_closed() -> None:
         """
@@ -35,9 +37,25 @@ def start_with_loading_window() -> None:
         LoadingWindow.hide()
         Rich.exit_log("Загрузочное окно скрыто")
         Rich.enter_log("Показ главного окна")
-        # MainWin.show()
+        global _main_win
+        _main_win = MainWindow()
+        _main_win.show()
 
     LoadingWindow.closed.connect(on_loading_closed)
+
+
+def start_without_loading_window() -> None:
+    """
+    Функция для запуска приложения буз загрузочного окна
+
+    :return: None
+    """
+
+    Rich.debug_log("Запуск приложения без загрузочного окна")
+    MainWin = MainWindow()
+
+    Rich.enter_log("Показ главного окна")
+    MainWin.show()
 
 
 def run_app() -> None:
@@ -61,7 +79,7 @@ def run_app() -> None:
     else:
         Rich.debug_log("Показ загрузочного окна запрещен")
         Rich.print_spacer()
-        # start_without_loading_window()
+        start_without_loading_window()
 
     sys.exit(App.exec())
 
