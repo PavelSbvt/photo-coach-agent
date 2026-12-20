@@ -94,7 +94,7 @@ class MyLoadingWindow(QWidget):
         self.set_text_on_size_for_labels_citations()
 
         # установка
-        self.ui.block_app_name.setFont(Fonts.get_qfont("JetBrains_Regular", 20))
+        self.ui.block_app_name.setFont(Fonts.get_qfont("JetBrains_Regular", 24))
         self.ui.lb_blc_m_load.setFont(Fonts.get_qfont("JetBrains_Medium", 8))
         self.ui.lb_hi_prog.setFont(Fonts.get_qfont("JetBrains_Medium", 20))
         self.ui.label_text.setFont(Fonts.get_qfont("JetBrains_Medium", 11))
@@ -391,7 +391,6 @@ class MyLoadingWindow(QWidget):
 
         :return: None
         """
-
         if hasattr(self, 'gradient_timer'):
             self.gradient_timer.stop()
 
