@@ -9,6 +9,10 @@
 ```bash
 git rm -r --cached .idea -f
 ```
+2. Создать новую ветку и переключиться на неё:
+```bash
+git checkout -b new-branch
+```
 
 ## Команды для работы с библиотеками
 
