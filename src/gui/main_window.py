@@ -1,24 +1,33 @@
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QEvent, QTimer, QThread, pyqtSignal
+from PyQt6.QtCore import Qt, QEvent, QTimer, QThread, pyqtSignal, QPoint
 from PyQt6.QtGui import QCloseEvent
 from PyQt6.QtWidgets import (
     QFileDialog,
     QMainWindow,
-    QMessageBox)
+    QMessageBox,
+    QMenu)
 
 from utils.output_rich import Rich
 from gui.ui.ui_main_window import Ui_MainWindow
 
 
 class MainWindow(QMainWindow):
+
+    flag_show_butter_menu: bool|None = None
     def __init__(self):
         super().__init__()
+
+        self.flag_show_butter_menu = False
+
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
         # перетаскивание окна
         self.ui.main_back_widget.installEventFilter(self)
+
+        self.connection_signal()
+        self.set_visible_tabs()
 
         # подключение стиля из qss
         base = Path(__file__).resolve().parent
@@ -130,24 +139,25 @@ class MainWindow(QMainWindow):
         для кнопок запуска и остановки процесса
         """
         stop_button_path = Path("resources/images/icons/stop-button.png")
-        run_button_path = Path("resources/images/icons//run-button.png")
+        run_button_path = Path("resources/images/icons/run-button.png")
+        butter_button_path = Path("resources/images/icons/butter-button.png")
 
         self.ui.run_button.setStyleSheet(f"""
-                           QPushButton {{
-                               background-image: url({run_button_path.as_posix()});
-                               background-repeat: no-repeat;
-                               background-position: center;
-                               border: none;
-                               background-color: transparent;
-                               border-radius: 5px;
-                           }}
-                           QPushButton:hover {{
-                               background-color: rgba(255, 255, 255, 0.08);
-                           }}
-                           QPushButton:pressed {{
-                               background-color: rgba(255, 255, 255, 0.15);
-                           }}
-                       """)
+                       QPushButton {{
+                           background-image: url({run_button_path.as_posix()});
+                           background-repeat: no-repeat;
+                           background-position: center;
+                           border: none;
+                           background-color: transparent;
+                           border-radius: 5px;
+                       }}
+                       QPushButton:hover {{
+                           background-color: rgba(255, 255, 255, 0.08);
+                       }}
+                       QPushButton:pressed {{
+                           background-color: rgba(255, 255, 255, 0.15);
+                       }}
+                   """)
 
         self.ui.stop_button.setStyleSheet(f"""
                     QPushButton {{
@@ -166,4 +176,76 @@ class MainWindow(QMainWindow):
                     }}
                 """)
 
-        self.ui.stop_button.setVisible(False)
+        self.ui.butter_button.setStyleSheet(f"""
+                QPushButton {{
+                   background-image: url({butter_button_path.as_posix()});
+                   background-repeat: no-repeat;
+                   background-position: center;
+                   border: none;
+                   background-color: transparent;
+                   border-radius: 5px;
+               }}
+               QPushButton:hover {{
+                   background-color: rgba(255, 255, 255, 0.08);
+               }}
+               QPushButton:pressed {{
+                   background-color: rgba(255, 255, 255, 0.15);
+               }}
+           """)
+        self.ui.butter_button.setText("=")
+
+    def set_visible_tabs(self) -> None:
+        """
+        Метод для скрытия вкладок виджета с вкладками, чтобы их можно можно было
+        открывать только кнопками
+
+        :return: None
+        """
+        self.ui.tab_widget_main.setTabVisible(3, False)
+        self.ui.tab_widget_main.setTabVisible(4, False)
+
+    def connection_signal(self) -> None:
+        """
+        Метод для подключения сигналов для кнопок интерфейса
+
+        :return: None
+        """
+        # бутерброд меню
+        self.ui.widget_for_menu.setVisible(False)
+        self.ui.butter_button.clicked.connect(self.open_butter_menu)
+
+        self.ui.open_general.clicked.connect(self.open_general_tab)
+        self.ui.user_profile_img.clicked.connect(self.open_user_profile_tab)
+        self.ui.open_user_profile.clicked.connect(self.open_user_profile_tab)
+
+    def open_user_profile_tab(self) -> None:
+        """
+        Метод для открытия вкладки профиля пользователя
+
+        :return:None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(3)
+        Rich.debug_log("Открыта вкладка профиля пользователя")
+
+    def open_general_tab(self) -> None:
+        """
+        Метод для открытия главной вкладки профиля
+
+        :return: None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(0)
+        Rich.debug_log("Открыта главная вкладка")
+
+    def open_butter_menu(self) -> None:
+        """
+        Метод для открытия меню-"бутерброда".
+        Открывает меню с основными кнопками интерфейса в правой области окна
+
+        :return: None
+        """
+        if self.flag_show_butter_menu == False:
+            self.ui.widget_for_menu.setVisible(True)
+            self.flag_show_butter_menu = True
+        else:
+            self.ui.widget_for_menu.setVisible(False)
+            self.flag_show_butter_menu = False
