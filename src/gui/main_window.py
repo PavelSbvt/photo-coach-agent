@@ -178,9 +178,20 @@ class MainWindow(QMainWindow):
         self.ui.widget_for_menu.setVisible(False)
         self.ui.butter_button.clicked.connect(self.open_butter_menu)
 
+        # кнопки интерфейса
         self.ui.open_general.clicked.connect(self.open_general_tab)
         self.ui.user_profile_img.clicked.connect(self.open_user_profile_tab)
         self.ui.open_user_profile.clicked.connect(self.open_user_profile_tab)
+        self.ui.open_settings.clicked.connect(self.open_settings_tab)
+
+    def open_settings_tab(self) -> None:
+        """
+        Метод для открытия вкладки настроек приложения
+
+        :return:None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(3)
+        Rich.debug_log("Открыта вкладка настроек приложения")
 
     def open_user_profile_tab(self) -> None:
         """
@@ -188,7 +199,7 @@ class MainWindow(QMainWindow):
 
         :return:None
         """
-        self.ui.tab_widget_main.setCurrentIndex(3)
+        self.ui.tab_widget_main.setCurrentIndex(4)
         Rich.debug_log("Открыта вкладка профиля пользователя")
 
     def open_general_tab(self) -> None:
