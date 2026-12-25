@@ -138,43 +138,7 @@ class MainWindow(QMainWindow):
         Функция для установки стилей и изображения на фон
         для кнопок запуска и остановки процесса
         """
-        stop_button_path = Path("resources/images/icons/stop-button.png")
-        run_button_path = Path("resources/images/icons/run-button.png")
         butter_button_path = Path("resources/images/icons/butter-button.png")
-
-        self.ui.run_button.setStyleSheet(f"""
-                       QPushButton {{
-                           background-image: url({run_button_path.as_posix()});
-                           background-repeat: no-repeat;
-                           background-position: center;
-                           border: none;
-                           background-color: transparent;
-                           border-radius: 5px;
-                       }}
-                       QPushButton:hover {{
-                           background-color: rgba(255, 255, 255, 0.08);
-                       }}
-                       QPushButton:pressed {{
-                           background-color: rgba(255, 255, 255, 0.15);
-                       }}
-                   """)
-
-        self.ui.stop_button.setStyleSheet(f"""
-                    QPushButton {{
-                        background-image: url({stop_button_path.as_posix()});
-                        background-repeat: no-repeat;
-                        background-position: center;
-                        border: none;
-                        background-color: #8A3535;
-                        border-radius: 5px;
-                    }}
-                    QPushButton:hover {{
-                        background-color: #B44747;
-                    }}
-                    QPushButton:pressed {{
-                        background-color: #7A2E2E;
-                    }}
-                """)
 
         self.ui.butter_button.setStyleSheet(f"""
                 QPushButton {{

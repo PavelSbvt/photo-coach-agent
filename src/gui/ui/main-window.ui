@@ -51,7 +51,7 @@
           </size>
          </property>
          <property name="text">
-          <string>-</string>
+          <string/>
          </property>
         </widget>
        </item>
@@ -74,44 +74,6 @@
           </size>
          </property>
         </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="run_button">
-         <property name="minimumSize">
-          <size>
-           <width>30</width>
-           <height>31</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>30</width>
-           <height>31</height>
-          </size>
-         </property>
-         <property name="cursor">
-          <cursorShape>PointingHandCursor</cursorShape>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="stop_button">
-         <property name="minimumSize">
-          <size>
-           <width>30</width>
-           <height>31</height>
-          </size>
-         </property>
-         <property name="maximumSize">
-          <size>
-           <width>30</width>
-           <height>31</height>
-          </size>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
        </item>
        <item>
         <widget class="QPushButton" name="butter_button">
@@ -140,7 +102,7 @@
       <item>
        <widget class="QTabWidget" name="tab_widget_main">
         <property name="currentIndex">
-         <number>0</number>
+         <number>3</number>
         </property>
         <widget class="QWidget" name="ver_widget">
          <attribute name="title">
@@ -153,13 +115,8 @@
              <item>
               <widget class="QTabWidget" name="tab_widgwt_in_main_tab">
                <property name="currentIndex">
-                <number>1</number>
+                <number>2</number>
                </property>
-               <widget class="QWidget" name="tab_6">
-                <attribute name="title">
-                 <string>Витрина</string>
-                </attribute>
-               </widget>
                <widget class="QWidget" name="tab">
                 <attribute name="title">
                  <string>Альбомы</string>
@@ -227,6 +184,55 @@
           </widget>
          </item>
          <item>
+          <widget class="QPushButton" name="open_portfolio">
+           <property name="text">
+            <string>Портфолио</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_my_publications">
+           <property name="text">
+            <string>Мои публикации</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_calendar">
+           <property name="text">
+            <string>Календарь</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_diary">
+           <property name="text">
+            <string>Дневник</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_activity">
+           <property name="text">
+            <string>Активность</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_achievements">
+           <property name="text">
+            <string>Достижения</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_albums">
+           <property name="text">
+            <string>Альбомы</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QPushButton" name="open_course">
            <property name="text">
             <string>Курс</string>
@@ -234,9 +240,16 @@
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="open_user_profile">
+          <widget class="QPushButton" name="open_favourites">
            <property name="text">
-            <string>Профиль</string>
+            <string>Избранное</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_projects">
+           <property name="text">
+            <string>Проекты</string>
            </property>
           </widget>
          </item>
@@ -259,6 +272,13 @@
             </size>
            </property>
           </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_user_profile">
+           <property name="text">
+            <string>Профиль</string>
+           </property>
+          </widget>
          </item>
          <item>
           <widget class="QPushButton" name="open_settings">
