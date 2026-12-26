@@ -183,6 +183,9 @@ class MainWindow(QMainWindow):
         self.ui.user_profile_img.clicked.connect(self.open_user_profile_tab)
         self.ui.open_user_profile.clicked.connect(self.open_user_profile_tab)
         self.ui.open_settings.clicked.connect(self.open_settings_tab)
+        self.ui.button_general_settings.clicked.connect(self.settings_open_general)
+        self.ui.button_interface_settings.clicked.connect(self.settings_open_interface)
+        self.ui.button_for_loading_window_settings.clicked.connect(self.settings_open_loading_window)
 
     def open_settings_tab(self) -> None:
         """
@@ -224,3 +227,33 @@ class MainWindow(QMainWindow):
         else:
             self.ui.widget_for_menu.setVisible(False)
             self.flag_show_butter_menu = False
+
+    def settings_open_general(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        основными настроками приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(0)
+        Rich.debug_log("Открыта страница основных настроек из вкладки настроек")
+
+    def settings_open_interface(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        настроками интерфейса приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(1)
+        Rich.debug_log("Открыта страница настроек интерфейса из вкладки настроек")
+
+    def settings_open_loading_window(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        настроками загрузочного окна приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(2)
+        Rich.debug_log("Открыта страница настроек загрузочного окна из вкладки настроек")
