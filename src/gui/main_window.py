@@ -1,24 +1,33 @@
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QEvent, QTimer, QThread, pyqtSignal
+from PyQt6.QtCore import Qt, QEvent, QTimer, QThread, pyqtSignal, QPoint
 from PyQt6.QtGui import QCloseEvent
 from PyQt6.QtWidgets import (
     QFileDialog,
     QMainWindow,
-    QMessageBox)
+    QMessageBox,
+    QMenu)
 
 from utils.output_rich import Rich
 from gui.ui.ui_main_window import Ui_MainWindow
 
 
 class MainWindow(QMainWindow):
+
+    flag_show_butter_menu: bool|None = None
     def __init__(self):
         super().__init__()
+
+        self.flag_show_butter_menu = False
+
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
         # перетаскивание окна
         self.ui.main_back_widget.installEventFilter(self)
+
+        self.connection_signal()
+        self.set_visible_tabs()
 
         # подключение стиля из qss
         base = Path(__file__).resolve().parent
@@ -129,41 +138,122 @@ class MainWindow(QMainWindow):
         Функция для установки стилей и изображения на фон
         для кнопок запуска и остановки процесса
         """
-        stop_button_path = Path("resources/images/icons/stop-button.png")
-        run_button_path = Path("resources/images/icons//run-button.png")
+        butter_button_path = Path("resources/images/icons/butter-button.png")
 
-        self.ui.run_button.setStyleSheet(f"""
-                           QPushButton {{
-                               background-image: url({run_button_path.as_posix()});
-                               background-repeat: no-repeat;
-                               background-position: center;
-                               border: none;
-                               background-color: transparent;
-                               border-radius: 5px;
-                           }}
-                           QPushButton:hover {{
-                               background-color: rgba(255, 255, 255, 0.08);
-                           }}
-                           QPushButton:pressed {{
-                               background-color: rgba(255, 255, 255, 0.15);
-                           }}
-                       """)
+        self.ui.butter_button.setStyleSheet(f"""
+                QPushButton {{
+                   background-image: url({butter_button_path.as_posix()});
+                   background-repeat: no-repeat;
+                   background-position: center;
+                   border: none;
+                   background-color: transparent;
+                   border-radius: 5px;
+               }}
+               QPushButton:hover {{
+                   background-color: rgba(255, 255, 255, 0.08);
+               }}
+               QPushButton:pressed {{
+                   background-color: rgba(255, 255, 255, 0.15);
+               }}
+           """)
+        self.ui.butter_button.setText("=")
 
-        self.ui.stop_button.setStyleSheet(f"""
-                    QPushButton {{
-                        background-image: url({stop_button_path.as_posix()});
-                        background-repeat: no-repeat;
-                        background-position: center;
-                        border: none;
-                        background-color: #8A3535;
-                        border-radius: 5px;
-                    }}
-                    QPushButton:hover {{
-                        background-color: #B44747;
-                    }}
-                    QPushButton:pressed {{
-                        background-color: #7A2E2E;
-                    }}
-                """)
+    def set_visible_tabs(self) -> None:
+        """
+        Метод для скрытия вкладок виджета с вкладками, чтобы их можно можно было
+        открывать только кнопками
 
-        self.ui.stop_button.setVisible(False)
+        :return: None
+        """
+        self.ui.tab_widget_main.setTabVisible(3, False)
+        self.ui.tab_widget_main.setTabVisible(4, False)
+
+    def connection_signal(self) -> None:
+        """
+        Метод для подключения сигналов для кнопок интерфейса
+
+        :return: None
+        """
+        # бутерброд меню
+        self.ui.widget_for_menu.setVisible(False)
+        self.ui.butter_button.clicked.connect(self.open_butter_menu)
+
+        # кнопки интерфейса
+        self.ui.open_general.clicked.connect(self.open_general_tab)
+        self.ui.user_profile_img.clicked.connect(self.open_user_profile_tab)
+        self.ui.open_user_profile.clicked.connect(self.open_user_profile_tab)
+        self.ui.open_settings.clicked.connect(self.open_settings_tab)
+        self.ui.button_general_settings.clicked.connect(self.settings_open_general)
+        self.ui.button_interface_settings.clicked.connect(self.settings_open_interface)
+        self.ui.button_for_loading_window_settings.clicked.connect(self.settings_open_loading_window)
+
+    def open_settings_tab(self) -> None:
+        """
+        Метод для открытия вкладки настроек приложения
+
+        :return:None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(3)
+        Rich.debug_log("Открыта вкладка настроек приложения")
+
+    def open_user_profile_tab(self) -> None:
+        """
+        Метод для открытия вкладки профиля пользователя
+
+        :return:None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(4)
+        Rich.debug_log("Открыта вкладка профиля пользователя")
+
+    def open_general_tab(self) -> None:
+        """
+        Метод для открытия главной вкладки профиля
+
+        :return: None
+        """
+        self.ui.tab_widget_main.setCurrentIndex(0)
+        Rich.debug_log("Открыта главная вкладка")
+
+    def open_butter_menu(self) -> None:
+        """
+        Метод для открытия меню-"бутерброда".
+        Открывает меню с основными кнопками интерфейса в правой области окна
+
+        :return: None
+        """
+        if self.flag_show_butter_menu == False:
+            self.ui.widget_for_menu.setVisible(True)
+            self.flag_show_butter_menu = True
+        else:
+            self.ui.widget_for_menu.setVisible(False)
+            self.flag_show_butter_menu = False
+
+    def settings_open_general(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        основными настроками приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(0)
+        Rich.debug_log("Открыта страница основных настроек из вкладки настроек")
+
+    def settings_open_interface(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        настроками интерфейса приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(1)
+        Rich.debug_log("Открыта страница настроек интерфейса из вкладки настроек")
+
+    def settings_open_loading_window(self) -> None:
+        """
+        Метод для переключения страницы на вкладке настроек на страницу с
+        настроками загрузочного окна приложения
+
+        :return: None
+        """
+        self.ui.stackedWidget_settings.setCurrentIndex(2)
+        Rich.debug_log("Открыта страница настроек загрузочного окна из вкладки настроек")
