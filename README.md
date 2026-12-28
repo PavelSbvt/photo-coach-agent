@@ -9,6 +9,6 @@
 * LangChain
 * ollama (локальные LLM)
 
-## Основную информацию по ходу разработки стараюсь отражать в [дневнике](https://github.com/PavelSbvt/photo-coach-agent/discussions/1#discussion-11607485)
+#### Основную информацию по ходу разработки стараюсь отражать в [дневнике](https://github.com/PavelSbvt/photo-coach-agent/discussions/1#discussion-11607485)
 
 > *Приложение на стадии ранней разработки*
